@@ -50,9 +50,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u8(&mut self) -> Result<u8> {
-        let mut buf = [0; 1];
-        self.read_exact(&mut buf)?;
-        Ok(buf[0])
+        Ok(self.read_into_array::<1>()?[0])
     }
 
     /// Reads a signed 8 bit integer from the underlying reader.
@@ -80,9 +78,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i8(&mut self) -> Result<i8> {
-        let mut buf = [0; 1];
-        self.read_exact(&mut buf)?;
-        Ok(buf[0] as i8)
+        Ok(self.read_into_array::<1>()?[0] as i8)
     }
 
     /// Reads an unsigned 16 bit integer from the underlying reader.
@@ -107,9 +103,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u16<T: ByteOrder>(&mut self) -> Result<u16> {
-        let mut buf = [0; 2];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u16(&buf))
+        Ok(T::read_u16(&self.read_into_array::<2>()?))
     }
 
     /// Reads a signed 16 bit integer from the underlying reader.
@@ -134,9 +128,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i16<T: ByteOrder>(&mut self) -> Result<i16> {
-        let mut buf = [0; 2];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i16(&buf))
+        Ok(T::read_i16(&self.read_into_array::<2>()?))
     }
 
     /// Reads an unsigned 24 bit integer from the underlying reader.
@@ -160,9 +152,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u24<T: ByteOrder>(&mut self) -> Result<u32> {
-        let mut buf = [0; 3];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u24(&buf))
+        Ok(T::read_u24(&self.read_into_array::<3>()?))
     }
 
     /// Reads a signed 24 bit integer from the underlying reader.
@@ -186,9 +176,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i24<T: ByteOrder>(&mut self) -> Result<i32> {
-        let mut buf = [0; 3];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i24(&buf))
+        Ok(T::read_i24(&self.read_into_array::<3>()?))
     }
 
     /// Reads an unsigned 32 bit integer from the underlying reader.
@@ -212,9 +200,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u32<T: ByteOrder>(&mut self) -> Result<u32> {
-        let mut buf = [0; 4];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u32(&buf))
+        Ok(T::read_u32(&self.read_into_array::<4>()?))
     }
 
     /// Reads a signed 32 bit integer from the underlying reader.
@@ -238,9 +224,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i32<T: ByteOrder>(&mut self) -> Result<i32> {
-        let mut buf = [0; 4];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i32(&buf))
+        Ok(T::read_i32(&self.read_into_array::<4>()?))
     }
 
     /// Reads an unsigned 48 bit integer from the underlying reader.
@@ -264,9 +248,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u48<T: ByteOrder>(&mut self) -> Result<u64> {
-        let mut buf = [0; 6];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u48(&buf))
+        Ok(T::read_u48(&self.read_into_array::<6>()?))
     }
 
     /// Reads a signed 48 bit integer from the underlying reader.
@@ -290,9 +272,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i48<T: ByteOrder>(&mut self) -> Result<i64> {
-        let mut buf = [0; 6];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i48(&buf))
+        Ok(T::read_i48(&self.read_into_array::<6>()?))
     }
 
     /// Reads an unsigned 64 bit integer from the underlying reader.
@@ -316,9 +296,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u64<T: ByteOrder>(&mut self) -> Result<u64> {
-        let mut buf = [0; 8];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u64(&buf))
+        Ok(T::read_u64(&self.read_into_array::<8>()?))
     }
 
     /// Reads a signed 64 bit integer from the underlying reader.
@@ -342,9 +320,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i64<T: ByteOrder>(&mut self) -> Result<i64> {
-        let mut buf = [0; 8];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i64(&buf))
+        Ok(T::read_i64(&self.read_into_array::<8>()?))
     }
 
     /// Reads an unsigned 128 bit integer from the underlying reader.
@@ -371,9 +347,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_u128<T: ByteOrder>(&mut self) -> Result<u128> {
-        let mut buf = [0; 16];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_u128(&buf))
+        Ok(T::read_u128(&self.read_into_array::<16>()?))
     }
 
     /// Reads a signed 128 bit integer from the underlying reader.
@@ -397,9 +371,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_i128<T: ByteOrder>(&mut self) -> Result<i128> {
-        let mut buf = [0; 16];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_i128(&buf))
+        Ok(T::read_i128(&self.read_into_array::<16>()?))
     }
 
     /// Reads an unsigned n-bytes integer from the underlying reader.
@@ -494,9 +466,7 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_f32<T: ByteOrder>(&mut self) -> Result<f32> {
-        let mut buf = [0; 4];
-        self.read_exact(&mut buf)?;
-        Ok(T::read_f32(&buf))
+        Ok(T::read_f32(&self.read_into_array::<4>()?))
     }
 
     /// Reads a IEEE754 double-precision (8 bytes) floating point number from
@@ -525,9 +495,34 @@ pub trait ReadBytesExt: io::Read {
     /// ```
     #[inline]
     fn read_f64<T: ByteOrder>(&mut self) -> Result<f64> {
-        let mut buf = [0; 8];
+        Ok(T::read_f64(&self.read_into_array::<8>()?))
+    }
+
+    /// Read and return an array of bytes from the underlying reader.
+    ///
+    /// # Errors
+    ///
+    /// This method returns the same errors as [`Read::read_exact`].
+    ///
+    /// [`Read::read_exact`]: https://doc.rust-lang.org/std/io/trait.Read.html#method.read_exact
+    ///
+    /// # Examples
+    ///
+    /// Read an array of bytes from a `Read`:
+    ///
+    /// ```rust
+    /// use std::io::Cursor;
+    /// use byteorder_lite::ReadBytesExt;
+    ///
+    /// let mut rdr = Cursor::new(vec![0, 1, 2, 3, 4, 5]);
+    /// assert_eq!([0, 1], rdr.read_into_array::<2>().unwrap());
+    /// assert_eq!([2, 3, 4, 5], rdr.read_into_array::<4>().unwrap());
+    /// ```
+    #[inline]
+    fn read_into_array<const N: usize>(&mut self) -> Result<[u8; N]> {
+        let mut buf = [0; N];
         self.read_exact(&mut buf)?;
-        Ok(T::read_f64(&buf))
+        Ok(buf)
     }
 }
 
